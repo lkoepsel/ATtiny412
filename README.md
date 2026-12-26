@@ -53,6 +53,27 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 * [PyAvrOCD Documentation](https://pyavrocd.io)
 
 ## Debugging Setup
+### MPLAB SNAP 
+MPLAB SNAP can program an ATtiny412 over UPDI.** The SNAP user guide lists UPDI among its supported interfaces, and avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
+
+## Limitations to check
+
+- **Reset/GPIO on PA0:** The ATtiny412 shares PA0 between RESET and UPDI. If your code (or fuses) turns PA0 into a GPIO or RESET pin, UPDI stops responding. Recovering it requires a high-voltage pulse, and the SNAP cannot generate one ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/UserGuides/MPLAB-Snap-In-Circuit-Debugger-User-Guide-50002787.pdf)). Use a new chip or a different programmer to recover it.
+- **Pull-up resistor:** UPDI needs its line held high when idle. Some SNAP boards need an external pull-up (about 1 kΩ to 10 kΩ from VDD to the UPDI line). On some boards, Microchip's ETN #36 says to remove the 4.7 kΩ pull-down, R48 ([ETN #36](https://ww1.microchip.com/downloads/en/DeviceDoc/ETN36_MPLAB%20Snap%20AVR%20Interface%20Modification.pdf)). The SNAP's PGD pin is the UPDI data line, so connect PGD to PA0, plus VDD and GND.
+
+## Fish shell commands
+
+```fish
+avrdude -c snap_updi -P usb -p t412 -U flash:w:main.hex:i
+```
+
+Read the chip signature first to confirm the connection:
+
+```fish
+avrdude -c snap_updi -P usb -p t412 -n
+```
+
+If the signature check fails, check the pull-up resistor and wiring first.
 
 ### *avrdude* commands
 
