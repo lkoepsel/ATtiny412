@@ -16,15 +16,15 @@
 ; ====================================================================
 .section .vectors, "ax", @progbits
     jmp     reset_handler       ; 0x000  vector 0  RESET
-    jmp     0                   ; 0x004  vector 1  NMI
+    jmp     0                   ; 0x004  vector 1  CRCSCAN_NMI 
     jmp     0                   ; 0x008  vector 2  BOD_VLM
-    jmp     0                   ; 0x00C  vector 3  CLKCTRL
-    jmp     0                   ; 0x010  vector 4  MVIO_MVIO
-    jmp     0                   ; 0x014  vector 5  RTC_CNT
-    jmp     0                   ; 0x018  vector 6  RTC_PIT
-    jmp     0                   ; 0x01C  vector 7  CCL_CCL
-    jmp     0                   ; 0x020  vector 8  PORTA_PORT
-    jmp     0                   ; 0x024  vector 9  TCA0_OVF
+    jmp     0                   ; 0x00C  vector 3  PORTA_PORT
+    jmp     0                   ; 0x010  vector 4  unused
+    jmp     0                   ; 0x014  vector 5  unused
+    jmp     0                   ; 0x018  vector 6  RTC_CNT
+    jmp     0                   ; 0x01C  vector 7  RTC_PIT_vect
+    jmp     0                   ; 0x020  vector 8  TCA0_LUNF_vect
+    jmp     0                   ; 0x024  vector 9  TCA0_OVF_vect
 
 ; ====================================================================
 ;  TEXT CONSTANTS SECTION  (Constants for printing lives here)

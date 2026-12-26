@@ -20,15 +20,15 @@ __vectors:
 
 .section .text
 
-.type   reset_handler, @function
+FUNC    reset_handler
 reset_handler:                      ; serves as main_setup
-    sbi     VPF_DIR, LED            ; set PF5 as output
+    sbi     VPORTA_DIR, LED            ; set PF5 as output
 
 main_loop:
-    sbi     VPF_IN, LED             ; toggle PF5
+    sbi     VPORTA_IN, LED             ; toggle PF5
     delay_16   0                    ; @0 delay maximum, 65536 ticks
     rjmp    main_loop
-.size   reset_handler, .-reset_handler
+ENDFUNC reset_handler
 
 .section .data
 .section .bss

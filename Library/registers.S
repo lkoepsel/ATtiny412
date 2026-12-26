@@ -4,20 +4,14 @@
 #define REGISTERS_S
 
 ; ---------- Pin / register aliases ----------
-#define LED         5                           // PF5 == LED0 on the Nano
-#define PA2         2                           // PA2 == pin on Nano
-#define PA3         3                           // PA3 == pin on Nano
-#define PA4         4                           // PA4 == pin on Nano
-#define VPA_DIR     _SFR_IO_ADDR(VPORTA_DIR)    // PORTA dir  (VPORT, I/O 0x00)
-#define VPA_IN      _SFR_IO_ADDR(VPORTA_IN)     // write 1 -> toggle OUT (0x02)
-#define VPA_OUT     _SFR_IO_ADDR(VPORTA_OUT)    // PORTA PORT  (VPORT, I/O 0x00)
-#define PORTA_SET   _SFR_IO_ADDR(PORTA_OUTSET) // PORTA OUTSET  (PORTA, I/O 0x05)
-#define PORTA_CLR   _SFR_IO_ADDR(PORTA_OUTCLR) // PORTA OUTSET  (PORTA, I/O 0x05)
+#define PA0         2                           // PA2 == pin 6
+#define PA1         3                           // PA3 == pin 4
+#define PA2         4                           // PA4 == pin 5
+#define PA3         2                           // PA2 == pin 7
+#define PA6         3                           // PA3 == pin 2
+#define PA7         4                           // PA4 == pin 3
+#define LED         PA3                         // PF3 == LED 
 
-#define VPF_DIR     _SFR_IO_ADDR(VPORTF_DIR)    // PORTF dir  (VPORT, I/O 0x14)
-#define VPF_IN      _SFR_IO_ADDR(VPORTF_IN)     // write 1 -> toggle OUT (0x16)
-#define STACK_LOW   _SFR_IO_ADDR(SPL)
-#define STACK_HIGH  _SFR_IO_ADDR(SPH)
 #define STATUS      _SFR_IO_ADDR(SREG)
 
 ; register r0       r0      // Reserved, used as scratch register, LPM/SPM, MUL
