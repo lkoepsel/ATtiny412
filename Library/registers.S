@@ -10,7 +10,7 @@
 #define PA3         2                           // PA2 == pin 7
 #define PA6         3                           // PA3 == pin 2
 #define PA7         4                           // PA4 == pin 3
-#define LED         PA3                         // PF3 == LED 
+#define LED         PA3                         // PA3 == LED 
 
 #define STATUS      _SFR_IO_ADDR(SREG)
 

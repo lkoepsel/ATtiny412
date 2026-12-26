@@ -16,19 +16,19 @@
 .section .vectors, "ax", @progbits
 .global __vectors
 __vectors:
-    jmp     reset_handler           ; vector 0  RESET
+    jmp     reset_handler       ; vector 0  RESET
 
 .section .text
 
-FUNC    reset_handler
-reset_handler:                      ; serves as main_setup
-    sbi     VPORTA_DIR, LED            ; set PF5 as output
+FUNC        reset_handler
+reset_handler:                  ; serves as main_setup
+    sbi     VPORTA_DIR, LED     ; set PF5 as output
 
 main_loop:
-    sbi     VPORTA_IN, LED             ; toggle PF5
-    delay_16   0                    ; @0 delay maximum, 65536 ticks
+    sbi     VPORTA_IN, LED      ; toggle PF5
+    delay_16 0                  ; @0 delay maximum, 65536 ticks
     rjmp    main_loop
-ENDFUNC reset_handler
+ENDFUNC     reset_handler
 
 .section .data
 .section .bss

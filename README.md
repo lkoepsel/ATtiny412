@@ -1,6 +1,6 @@
 # Developing for the ATtiny412 Using Assembly Language 
 
-Notes as to developing in *assembly code* for the **Microchip ATtiny212/412**. 
+Notes as to developing in *assembly code* for the **Microchip ATtiny412**. 
 ![ATtiny412 Pinout](./pins_attiny412.png)
 
 ## Introduction
@@ -23,24 +23,24 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 ## Local Documentation (in the repo folder [documentation](./documentation))
 
 ### ATtiny412 
-* [ATtiny412/28 Datasheet](./documentation/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf)
+* [ATtiny412 Datasheet](./documentation/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf)
 * [AVR Instruction Set](./documentation/AVR-InstructionSet-Manual-DS40002198.pdf)
 * [AVR C Library User Manual](./documentation/avr-libc-user-manual-2.3.0.pdf)
 
 ### Compilers, Debuggers
 * [GNU gcc User Manual (C Compiler)](./documentation/gcc_15.pdf)
 * [GNU gdb User Manual (Debugger)](./documentation/gdb_17.0.50.20250617-git.pdf)
-* [GNU as User Manual (Assembler)](./gnu_as.pdf)
+* [GNU as User Manual (Assembler)](./documentation/gnu_as.pdf)
 
 ### Chip Programming
-* [avrdude - AVR Downloader Uploader](./avrdude.pdf)
-* [Atmel ICE User Guide](./Atmel-ICE_UserGuide.pdf)
-* [Microchip SNAP User Guide](./SNAPUsersGuide.pdf)
+* [avrdude - AVR Downloader Uploader](./documentation/avrdude.pdf)
+* [Atmel ICE User Guide](./documentation/Atmel-ICE_UserGuide.pdf)
+* [Microchip SNAP User Guide](./documentation/SNAPUsersGuide.pdf)
 
 ### Tutorials
-* [Beginners Introduction to the Assembly Language of AVR Microprocessors](./BeginnersIntroductiontotheAssemblyLanguageofAVRMicroprocessors)
-* [AVR 14 Lectures](./AVR14Lectures.pdf)
-* [AVR Assembler by example](./AVRAssemblerbyexample.pdf)
+* [Beginners Introduction to the Assembly Language of AVR Microprocessors](./documentation/BeginnersIntroductiontotheAssemblyLanguageofAVRMicroprocessors)
+* [Microcontrollers_for_Beginners](./documentation/Microcontrollers_for_Beginners.pdf)
+* [AVR Assembler by example](./documentation/AVRAssemblerbyexample.pdf)
 * [AVR Inline Assembly](./documentation/arduinoinlineassembly.pdf)
 
 ### Application Notes
@@ -54,7 +54,7 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 
 ## Debugging Setup
 ### MPLAB SNAP 
-MPLAB SNAP can program an ATtiny412 over UPDI.** The SNAP user guide lists UPDI among its supported interfaces, and avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
+MPLAB SNAP can program an ATtiny412 over UPDI. Avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
 
 ## Limitations to check
 
