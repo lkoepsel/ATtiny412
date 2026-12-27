@@ -1,12 +1,11 @@
 # Developing for the ATtiny412 Using Assembly Language 
 
-Notes as to developing in *assembly code* for the **Microchip ATtiny412**. 
 ![ATtiny412 Pinout](./pins_attiny412.png)
 
 ## Introduction
 This repository provides examples in [*AVR assembly language*](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf) for the Microchip **ATtiny412**.
 
-Example programs are in [*examples*](./examples). Each subfolder is an *assembly language* example, with a *main.S* file. The `Makefile` builds an executable with standard *make* targets (`make`, `make flash`, `make size`, …).
+Programs are in the folder [*examples*](./examples). Each subfolder is an *assembly language* example, with a *main.S* file. The `Makefile` builds an executable with standard *make* targets (`make`, `make flash`, `make size`, …).
 
 The ATtiny412 is a bare **SOIC** chip which will require an external debugger such as the  [*Atmel-ICE*](https://www.microchip.com/en-us/development-tool/atatmel-ice) or [*Microchip SNAP*](https://www.microchip.com/en-us/development-tool/pg164100).
 
@@ -54,49 +53,48 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 
 ## Debugging Setup
 ### MPLAB SNAP 
-MPLAB SNAP can program an ATtiny412 over UPDI. Avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
+MPLAB SNAP will program an ATtiny412 over UPDI. Avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
 
 ## Limitations to check
 
 - **Reset/GPIO on PA0:** The ATtiny412 shares PA0 between RESET and UPDI. If your code (or fuses) turns PA0 into a GPIO or RESET pin, UPDI stops responding. Recovering it requires a high-voltage pulse, and the SNAP cannot generate one ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/UserGuides/MPLAB-Snap-In-Circuit-Debugger-User-Guide-50002787.pdf)). Use a new chip or a different programmer to recover it.
 - **Pull-up resistor:** UPDI needs its line held high when idle. Some SNAP boards need an external pull-up (about 1 kΩ to 10 kΩ from VDD to the UPDI line). On some boards, Microchip's ETN #36 says to remove the 4.7 kΩ pull-down, R48 ([ETN #36](https://ww1.microchip.com/downloads/en/DeviceDoc/ETN36_MPLAB%20Snap%20AVR%20Interface%20Modification.pdf)). The SNAP's PGD pin is the UPDI data line, so connect PGD to PA0, plus VDD and GND.
 
-## Fish shell commands
+### Fish shell commands to confirm chip is programmable
 
 ```fish
+# interactive terminal to check out chip (see commands below)
+avrdude -p t412 -P usb -c snap_updi -t
+
+# Read the chip signature first to confirm the connection:
+avrdude -c snap_updi -P usb -p t412 -n
+
+# program the chip, with avrdude and the SNAP
 avrdude -c snap_updi -P usb -p t412 -U flash:w:main.hex:i
 ```
 
-Read the chip signature first to confirm the connection:
-
-```fish
-avrdude -c snap_updi -P usb -p t412 -n
-```
-
-If the signature check fails, check the pull-up resistor and wiring first.
-
-### *avrdude* commands
-
-#### simple *avrdude* terminal command to test connection on Curiosity Nano
-```bash
-avrdude -p t412 -P usb -c snap_updi -t
-```
-
+Interactive commands:
 * *?* for help
 * *part* for confirming chip
 * *parms* for showing target voltage
 * *q* to quit
 
-## Make Commands (requires ISP interface)
+**If the signature check fails, check the pull-up resistor and wiring first.**
+
+### Make Commands
 
 * `complete`: Cleans out all .o files and recompiles
 * `size`: Shows the size of program and memory
 * `flash`: Uploads program to *ATtiny412*
 * `help`: View all **make** commands
 
+## *pyavrocd* and *gdb-dashboard* terminal-based approach
 
-### *pyavrocd* and *gdb-dashboard* terminal-based approach
-Use a terminal-based (*CLI*) approach to debugging, this provides the ability to customize each debugging window to the programming problem at hand, quite valuable. For simple programs, the debugging information can be 2 or 3 registers, while programs which use the stack, RAM and many registers can have a specific window showing these aspects. To perform in this manner, a *gdb-server* is required. Use [**PyAvrOCD**](https://pyavrocd.io/). The server provides the necessary connection to the board, for [**gdb-dashboard**](./docs/gdb-dashboard.md).
+While `make flash` will write code to the *ATtiny412*, chances are you are going to need to debug the code. The method I use is [*pyavrocd*](https://pyavrocd.io) along with [*gdb-dashboard*](https://github.com/cyrus-and/gdb-dashboard).
+
+See [gdb-dashboard](./docs/gdb-dashboard.md) for detailed instructions to setup. 
+
+This provides the ability to customize each debugging window to the programming problem at hand, quite valuable. For simple programs, the debugging information can be 2 or 3 registers, while programs which use the stack, RAM and many registers can have a specific window showing these aspects. To perform in this manner, a *gdb-server* is required. Use [**PyAvrOCD**](https://pyavrocd.io/). The server provides the necessary connection to the board, for [**gdb-dashboard**](./docs/gdb-dashboard.md).
 
 * **Headless Rasperry Pi** - This setup works well using  *SSH* to connect to the *RPi*, *VS Code Remote* to edit code and *avr-gdb/pyavrocd* to load code.
 
@@ -149,11 +147,7 @@ VPORTF.IN  @0x0016 = 0x81
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ```
 
-### Headless Debugging session with *avr-gdb* and *gdb-dashboard*
-
-For a headless debugging session, use *avr-gdb* along with *gdb-dashboard*; see [gdb-dashboard](./docs/gdb-dashboard.md) for detailed instructions to setup. 
-
-### 3. macOS: Debugging with *PyAvrOCD* and *avr-gdb*
+### macOS: Debugging with *PyAvrOCD* and *avr-gdb*
 
 Use [**PyAvrOCD**](https://pyavrocd.io/), a cross-platform AVR GDB server (MIT,
 Python) that speaks *debugWIRE*, *JTAG* and *UPDI*. It supports the Nano's
