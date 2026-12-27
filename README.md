@@ -197,24 +197,25 @@ For a bare **AVR64DD28** with an *Atmel-ICE*, swap the tool: `-t atmelice`.
 
 ## Typical gdb commands (*Once one of the methods above has been started*)
 
-Assuming you have setup ~/.gdbinit from above, once gdb has started, there will be two windows:
-1. Top window is your main.c or main.S listing
-2. Bottom window is the command window with the (gdb) prompt
+Assuming you have setup ~/.gdbinit from above, once gdb has started, there will be six windows (*top to bottom*):
+1. Output/messages - line stopped or error messages
+2. Source listing with line to execute in green
+3. Assembly code, with actual instructions (dissassmbled macros, etc)
+4. Registers, must be specified in the avr_dashboard.py file in the current folder
+5. SRAM, must be specified in the avr_dashboard.py file in the current folder
+6. Command window, *see below*
 
 At this point, the program has been loaded into the *ATtiny412* and it is ready to run:
 
 * `c` to run
-* *Ctrl-c* to stop
+* *Ctrl-c* to stop, once running
 * `mon reset` to reset PC to *0x0000*
 * or shortcut `mrc` to reset PC and run
 * `br lineno` to set a *breakpoint* on a line number
-* `display variablename` to see a variable valuable every *breakpoint*
-* `set variablename=n` to change a value of the *variablename*
 
-* to use register commands below, turn off *tui* using `td`
-* `mon lr` to list ALL registers
-* `mon rr portb` to show contents of *PORTB*, *DDRB* and *PINB*
-* `mon wr portb portb 07` to set lowest 3 bits to 1
+* `mon ior *` to list ALL registers
+* `mon ior porta*` to show contents of *PORTA*
+* `mon ior porta.dir 0x80` to set dir register to 128, bit 7 to output
 
 * Edit your program and save it
 * `cll` to compile, link and load the program
@@ -344,13 +345,6 @@ PORTF.OUT = 32 (old value was: 0)
 - ```x/10i $pc``` - Disassemble 10 instructions ahead
 - ```stepi``` or ```si``` - Execute one machine instruction
 - ```nexti``` or ```ni``` - Execute one instruction (skip calls)
-
-### Layout / TUI (visual stepping)
-- ```layout asm``` - Disassembly pane with a current-instruction marker  *(replaces ```layout src```)*
-- ```layout regs``` - Add a register pane above the code pane
-- ```tui reg general``` - Show general registers in the TUI reg window
-- ```Ctrl-x o``` - Move focus between TUI panes (so arrow keys scroll the right one)
-- ```tui disable``` - Leave TUI mode
 
 ### Miscellaneous
 - ```set $r24 = 0x05``` - Change a register value live  *(replaces ```set var```)*
