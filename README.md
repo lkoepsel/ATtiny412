@@ -183,7 +183,7 @@ uv tool upgrade pyavrocd
 
 ```bash
 # terminal 1 -- the GDB server (default port 2000)
-pyavrocd -d t412 -t nedbg -i updi -F 4000000
+pyavrocd -d t412 -t nedbg -i updi -F 20000000
 # terminal 2 -- the debugger (auto-connects, flashes, halts at the reset vector)
 cd examples/blink && avr-gdb
 ```
@@ -195,8 +195,7 @@ For a bare **AVR64DD28** with an *Atmel-ICE*, swap the tool: `-t atmelice`.
 > *15.2.0*, which is the documented remedy. Assembly examples are unaffected —
 > they have no C locals.
 
-## Typical gdb commands (*Once one of the methods above has been started*)
-
+## Typical gdb commands
 Assuming you have setup ~/.gdbinit from above, once gdb has started, there will be six windows (*top to bottom*):
 1. Output/messages - line stopped or error messages
 2. Source listing with line to execute in green
@@ -473,7 +472,7 @@ CompileFlags:
     - -mmcu=attiny412
     - -D__AVR_ATtiny412__
     - -std=gnu99
-    - -DF_CPU=4000000UL
+    - -DF_CPU=20000000UL
     # Absolute path: clangd resolves relative -I entries against the source
     # file's directory, not against .clangd's directory, so a relative path
     # would only work for files at the repo root.
