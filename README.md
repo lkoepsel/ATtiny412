@@ -1,6 +1,39 @@
 # Developing for the ATtiny412 Using Assembly Language 
 
-![ATtiny412 Pinout](./pins_attiny412.png)
+## ATtiny412 pinout
+
+```
+                   ATtiny412
+                 ┌───────────┐
+         VDD ──1─┤           ├─8── GND
+     PA6/TxD ──2─┤           ├─7── PA3/SCK/EXTCLK
+     PA7/RxD ──3─┤           ├─6── PA0/UPDI/RESET
+PA1/MOSI/SDA ──4─┤           ├─5── PA2/MISO/SCL
+                 └───────────┘
+```
+
+Pin numbers and functions are from the SOIC-8 multiplexing table in the datasheet [^1].
+
+## Wiring for your setup
+
+```
+                           ATtiny412
+                         ┌───────────┐
+  +3.3 V / probe VTG ──1─┤ VDD   GND ├─8── GND (adapter, cable black, probe)
+    cable white (RX) ──2─┤ PA6   PA3 ├─7── spare
+    cable green (TX) ──3─┤ PA7   PA0 ├─6── probe UPDI
+               spare ──4─┤ PA1   PA2 ├─5── spare
+                         └───────────┘
+
+  C1 100 nF between pin 1 and pin 8, close to the chip
+  Cable red (5 V): not connected
+```
+
+| Signal | ATtiny412 pin | Snap | Atmel-ICE AVR port |
+|---|---|---|---|
+| UPDI | 6 (PA0) | 4 | 3 |
+| VTG | 1 (VDD) | 2 | 4 |
+| GND | 8 | 3 | 2 |
 
 ## Introduction
 This repository provides examples in [*AVR assembly language*](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf) for the Microchip **ATtiny412**.
