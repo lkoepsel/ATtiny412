@@ -33,8 +33,8 @@ Pin numbers and functions are from the SOIC-8 multiplexing table in the datashee
 
 | Signal | ATtiny412 pin | Snap | Atmel-ICE AVR port |
 |---|---|---|---|
-| UPDI | 6 (PA0) | 4 | 3 |
 | VTG | 1 (VDD) | 2 | 4 |
+| UPDI | 6 (PA0) | 4 | 3 |
 | GND | 8 | 3 | 2 |
 
 ### Serial Connections
@@ -56,11 +56,7 @@ Pin numbers and functions are from the SOIC-8 multiplexing table in the datashee
 | PA3 | 7 | Spare |
 
 ## Introduction
-This repository provides examples in [*AVR assembly language*](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf) for the Microchip **ATtiny412**.
-
-Programs are in the folder [*examples*](./examples). Each subfolder is an *assembly language* example, with a *main.S* file. The `Makefile` builds an executable with standard *make* targets (`make`, `make flash`, `make size`, …).
-
-The ATtiny412 is a bare **SOIC** chip which will require an external debugger such as the  [*Atmel-ICE*](https://www.microchip.com/en-us/development-tool/atatmel-ice) or [*Microchip SNAP*](https://www.microchip.com/en-us/development-tool/pg164100).
+This repository provides examples in [*AVR assembly language*](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf) for the Microchip **ATtiny412**. Programs are in the folder [*examples*](./examples). Each subfolder is an *assembly language* example, with a *main.S* file. The `Makefile` builds an executable with standard *make* targets (`make`, `make flash`, `make size`, …). The ATtiny412 is a bare **SOIC** chip which will require an external debugger such as the  [*Atmel-ICE*](https://www.microchip.com/en-us/development-tool/atatmel-ice) or [*Microchip SNAP*](https://www.microchip.com/en-us/development-tool/pg164100).
 
 ## Overview of Steps to Use
 1. Install the AVR toolchain which consists of *avr-gcc*, *avr-gdb*, and *avrdude* as well as *make* and *git*. A **great** method is to use a [Raspberry Pi as your development platform](./docs/RPi_build.md). If you wish to use *Windows* or *macOS*, the installation is more complicated, however it is possible. *macOS* instructions are below. Out-dated, however, still valuable instructions for *Windows* are [here](https://www.wellys.com/posts/avr_c_windows/).
@@ -72,7 +68,7 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 5. Look at the other examples to better understand how to use the code.
 6. Debugging assembly code without a debugger is difficult, I recommend using **PyAvrOCD**. *See **Debugging Setup** below.*
 
-## Local Documentation (in the repo folder [documentation](./documentation))
+## Local Documentation (in [documentation](./documentation))
 
 ### ATtiny412 
 * [ATtiny412 Datasheet](./documentation/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf)
@@ -91,7 +87,7 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 
 ### Tutorials
 * [Beginners Introduction to the Assembly Language of AVR Microprocessors](./documentation/BeginnersIntroductiontotheAssemblyLanguageofAVRMicroprocessors)
-* [Microcontrollers_for_Beginners](./documentation/Microcontrollers_for_Beginners.pdf)
+* [Microcontrollers for Beginners](./documentation/Microcontrollers_for_Beginners.pdf)
 * [AVR Assembler by example](./documentation/AVRAssemblerbyexample.pdf)
 * [AVR Inline Assembly](./documentation/arduinoinlineassembly.pdf)
 
@@ -103,6 +99,48 @@ The ATtiny412 is a bare **SOIC** chip which will require an external debugger su
 * [*C* (ANSI C99) AVR-LibC](https://github.com/avrdudes/avr-libc)
 * [GDB Online Manual](https://sourceware.org/gdb/current/onlinedocs/gdb.html/index.html#Top) 
 * [PyAvrOCD Documentation](https://pyavrocd.io)
+
+## Local Detailed Documentation (*Claude-generated.*)
+
+Explanations of various aspects of using the AVR/ATtiny family of microcontrollers. Some of it AI generated to provide additional guidance. 
+
+### Table of Contents
+
+#### [asm-group-codes](./docs/asm-group-codes.md)
+A description as to why *assembly* code register references differ from *C* and how to deal with it.
+
+#### [ATtiny412 Circuit Diagrams](./docs/ATtiny412_Circuit_Diagrams.md)
+Circuit diagrams and explanations for attaching debugger and serial cable.
+
+#### [ATtiny412 vs ATtiny13A](./docs/ATtiny412_vs_ATtiny13A.md)
+A comparison of the ATtiny412 and the ATtiny13A, as the latter is similar in programming and debugging. [Repo](https://github.com/lkoepsel/ATtiny)
+
+#### [ATtiny412 AVR64DD32 Software Migration](./docs/ATtiny412_AVR64DD32_Software_Migration.md)
+A comparison of the ATtiny412 and the AVR64DD32, as the latter is similar in instruction set. [Repo](https://github.com/lkoepsel/AVR64DD32)
+
+#### [bit set](./docs/bit_set.md)
+A reminder as to how to set bits dynamically in assembly code as well as enhancements in the new DD AVR family.
+
+#### [ChangingClockFrequency](./docs/ChangingClockFrequency.md)
+Instructions as to how to change the clock frequency in software.
+
+#### [definitions](./docs/definitions.md)
+How to write definitions in assembly language, given the *make* process uses the *C* preprocessor. 
+
+#### [DS references](./docs/DS_references.md)
+How to use the register references found in [ioATtiny412](./docs/ioATtiny412.md).
+
+#### [gdb-dashboard](./docs/gdb-dashboard.md)
+Headless terminal debugging for the ATtiny412 with *gdb-dashboard* +  *PyAvrOCD* — the SSH/Raspberry-Pi. Curated AVR register view, centered disassembly, auto-connect. Config files in [`docs/dashboard/`](./docs/dashboard).
+
+#### [iotn412](./docs/iotn412.md)
+Contains all of the symbolic names for registers on the ATtiny412, very important for debugging. 
+
+#### [logic(./docs/logic.md)
+A gentle reminder as to how shifts work in assembly language.
+
+#### [VSCodeAVRSetup(./docs/VSCodeAVRSetup.md)
+This page contains the files needed to be more efficient with VS Code. Install them in the .vscode folder. **They are not tracked by git.**
 
 ## Debugging Setup
 ### MPLAB SNAP 
@@ -681,35 +719,3 @@ Note the trailing `.section .data` / `.section .bss` are exactly what "poison"
 the next include — they are fine here **because every file re-selects
 `.section .text` at its own top.** Keep that invariant and include order can
 never move your code into RAM.
-
-
-## Additional Documentation (*Claude-generated.*)
-
-### Table of Contents
-
-#### [asm-group-codes.md](./docs/asm-group-codes.md)
-A description as to why *assembly* code register references differ from *C* and how to deal with it.
-
-#### [bit_set.md](./docs/bit_set.md)
-A reminder as to how to set bits dynamically in assembly code as well as enhancements in the new DD AVR family.
-
-#### [ChangingClockFrequency.md](./docs/ChangingClockFrequency.md)
-Instructions as to how to change the clock frequency in software.
-
-#### [definitions.md](./docs/definitions.md)
-How to write definitions in assembly language, given the *make* process uses the *C* preprocessor. 
-
-#### [DS_references.md](./docs/DS_references.md)
-How to use the register references found in [ioATtiny412.md](./docs/ioATtiny412.md).
-
-#### [gdb-dashboard.md](./docs/gdb-dashboard.md)
-Headless terminal debugging for the ATtiny412 with *gdb-dashboard* +  *PyAvrOCD* — the SSH/Raspberry-Pi. Curated AVR register view, centered disassembly, auto-connect. Config files in [`docs/dashboard/`](./docs/dashboard).
-
-#### [iotn412.md](./docs/iotn412.md)
-Contains all of the symbolic names for registers on the ATtiny412, very important for debugging. 
-
-#### [logic.md](./docs/logic.md)
-A gentle reminder as to how shifts work in assembly language.
-
-#### [VSCodeAVRSetup.md](./docs/VSCodeAVRSetup.md)
-This page contains the files needed to be more efficient with VS Code. Install them in the .vscode folder. **They are not tracked by git.**
