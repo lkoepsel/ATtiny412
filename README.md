@@ -1,6 +1,6 @@
 # Developing for the ATtiny412 Using Assembly Language 
 
-## ATtiny412 pinout
+## ATtiny412 pinout (part used: ATTINY412-SSF)
 
 ```
                    ATtiny412
