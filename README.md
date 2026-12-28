@@ -12,9 +12,9 @@ PA1/MOSI/SDA ──4─┤           ├─5── PA2/MISO/SCL
                  └───────────┘
 ```
 
-Pin numbers and functions are from the SOIC-8 multiplexing table in the datasheet [^1].
+Pin numbers and functions are from the SOIC-8 multiplexing table in the datasheet (DS40002287A-page 18).
 
-## Wiring for your setup
+## Wiring Diagrams and Tables
 
 ```
                            ATtiny412
@@ -29,11 +29,31 @@ Pin numbers and functions are from the SOIC-8 multiplexing table in the datashee
   Cable red (5 V): not connected
 ```
 
+### Debugging Connections
+
 | Signal | ATtiny412 pin | Snap | Atmel-ICE AVR port |
 |---|---|---|---|
 | UPDI | 6 (PA0) | 4 | 3 |
 | VTG | 1 (VDD) | 2 | 4 |
 | GND | 8 | 3 | 2 |
+
+### Serial Connections
+
+[Adafruit USB to TTL Serial Cable](https://www.adafruit.com/product/954?gad_source=1)
+
+| Signal | ATtiny412 pin | USB/Serial |
+|---|---|---|
+| TxD | 2 (PA6) | white (Rx) |
+| RxD | 3 (PA7) | green (TX) |
+| GND | 8 (GND) | black (GND) |
+
+### Spares
+
+| Signal | ATtiny412 pin | Description |
+|---|---|---|
+| PA1 | 4  | Spare |
+| PA2 | 5  | Spare |
+| PA3 | 7 | Spare |
 
 ## Introduction
 This repository provides examples in [*AVR assembly language*](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-Instruction-Set-Manual-DS40002198A.pdf) for the Microchip **ATtiny412**.
