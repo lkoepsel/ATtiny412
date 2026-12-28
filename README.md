@@ -128,16 +128,13 @@ Instructions as to how to change the clock frequency in software.
 How to write definitions in assembly language, given the *make* process uses the *C* preprocessor. 
 
 #### [GDB Dashboard](./docs/gdb-dashboard.md)
-Headless terminal debugging for the ATtiny412 with *gdb-dashboard* +  *PyAvrOCD* — the SSH/Raspberry-Pi. Curated AVR register view, centered disassembly, auto-connect. Config files in [`docs/dashboard/`](./docs/dashboard).
+Headless terminal debugging (written for the AVR64DD32, however germaine to ATtiny412) with *gdb-dashboard* +  *PyAvrOCD* — the SSH/Raspberry-Pi. Curated AVR register view, centered disassembly, auto-connect. Config files in [`docs/dashboard/`](./docs/dashboard).
 
 #### [ATtiny412 Header file](./docs/iotn412.md)
 Contains all of the symbolic names for registers on the ATtiny412, very important for debugging. 
 
-#### [logic](./docs/logic.md)
-A gentle reminder as to how shifts work in assembly language.
-
 #### [Vector Table](./docs/vector_table.md)
-Vector table for the ATtiny412.
+As the ATtiny412 is using an 8-pin SOIC chip, there is only one port. The vector table shows 3 port vector addresses. How to deal with it.
 
 #### [VS Code AVR Setup](./docs/VSCodeAVRSetup.md)
 This page contains the files needed to be more efficient with VS Code. Install them in the .vscode folder. **They are not tracked by git.**

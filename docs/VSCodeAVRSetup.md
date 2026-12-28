@@ -90,7 +90,7 @@ update the id in `.vscode/settings.json` to match.
   per-machine editor config. To share them with anyone cloning the repo, force-add:
   `git add -f .vscode/`.
 - **The `defines` are hand-mirrored from `env.make`.** cpptools cannot read
-  `env.make`, so if you change `F_CPU`/`USB_BAUD`/`SOFT_BAUD` there, update
+  `env.make`, so if you change `F_CPU`/`USB_BAUD` there, update
   `c_cpp_properties.json` to match. Run `make env` to print the live values.
 - **Toolchain path.** `compilerPath` assumes `/usr/bin/avr-gcc` (verified with
   avr-gcc 14.2.0). If `which avr-gcc` differs on your machine, edit it.
@@ -180,8 +180,7 @@ Create these under `.vscode/` at the repo root.
       // Mirror the -D flags the Makefile passes (see `make env`).
       "defines": [
         "F_CPU=4000000UL",
-        "USB_BAUD=250000UL",
-        "SOFT_BAUD=9600UL"
+        "USB_BAUD=250000UL"
       ],
       "cStandard": "c99",
       "intelliSenseMode": "linux-gcc-x64"

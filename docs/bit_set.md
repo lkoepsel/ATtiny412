@@ -1,4 +1,9 @@
-Right — `SBI`/`CBI` encode the bit number *in the opcode*, so the bit must be a compile-time constant. You can't feed them a pin number from a register. This is exactly the wall you hit when the pin lives in a struct field.
+# Bit Setting and Logic Shifting in Assembly Language
+
+## Bit Setting
+
+### All AVR microcontrollers
+The instructions, `SBI`/`CBI` encode the bit number *in the opcode*, so the bit must be a compile-time constant. One can't feed them a pin number from a register which is why there is a problem as the pin lives in a struct field.
 
 The standard AVR solution is a **bit mask in a register** plus a read-modify-write, instead of `SBI`/`CBI`:
 
@@ -42,6 +47,7 @@ Then set or clear on PORTA:
         sts     PORTA + 0x04, r18
 ```
 
+### A newer option for AVR DD and ATtiny(series 0/1)
 A cleaner option specific to the DD/modern AVR-Dx: the new PORT peripheral has dedicated **OUTSET** and **OUTCLR** registers, so you don't even need the read-modify-write — just write the mask:
 
 ```asm
@@ -68,3 +74,36 @@ So the full path for "set the pin in this task's PIN field high" becomes:
 and for low, the same but `PORTA_CLR` (OUTCLR).
 
 Use the `io.h` symbols rather than literal offsets so it reads cleanly — with `#include <avr/io.h>` you can write `_SFR_MEM_ADDR(PORTA_OUTSET)` and `_SFR_MEM_ADDR(PORTA_OUTCLR)`, or just `lds`/`sts` against `PORTA_OUTSET` if you let the assembler resolve the struct.
+
+## Shift Left in Assembly Language
+
+A reminder has to how to use shift expressions. As in `(0x03 << 0)` is a left-shift expression that produces the value to write into the WGMODE field.
+
+**The two operands:**
+
+- `0x03` — the value, in hexadecimal. In binary that's `0b011` (decimal 3). This is the code that means "single-slope PWM mode."
+- `0` — the number of bit positions to shift left. This comes from `_gp`, the group position (where the field's LSB sits in the register).
+
+**The shift operation:**
+
+`<<` moves every bit to the left by the given count, filling vacated low bits with zeros. Shifting by `0` moves nothing, so the result is just `0b011` unchanged.
+
+```
+0x03         = 0000 0011
+0x03 << 0    = 0000 0011   (no movement)
+```
+
+So `(0x03 << 0)` evaluates to `0x03` = `0b00000011`. Bits 1 and 0 are set, which is exactly where the 3-bit WGMODE field lives (bits 2:0).
+
+**Why the `<< 0` is there at all** — it's a template the header generator applies to *every* field, so the shift amount equals that field's `_gp`. WGMODE happens to start at bit 0, so the shift is 0 and looks like a no-op. To see why it matters, consider a field that doesn't start at bit 0.
+
+Take CMP0EN in TCA's CTRLB, which sits at bit 4. If its enum value were 1, the header would write `(0x01 << 4)`:
+
+```
+0x01         = 0000 0001
+0x01 << 4    = 0001 0000   (moved 4 places left)
+```
+
+That gives `0x10` — the bit landing in position 4, where the hardware expects it.
+
+So the pattern `(value << _gp)` always places `value` into the correct field position. For WGMODE the `_gp` is 0, making `(0x03 << 0)` the same as plain `0x03` — the shift is there for consistency, not because it changes anything in this particular case.
