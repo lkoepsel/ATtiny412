@@ -100,46 +100,46 @@ This repository provides examples in [*AVR assembly language*](https://ww1.micro
 * [GDB Online Manual](https://sourceware.org/gdb/current/onlinedocs/gdb.html/index.html#Top) 
 * [PyAvrOCD Documentation](https://pyavrocd.io)
 
-## Local Detailed Documentation (*Claude-generated.*)
+## Local Detailed Documentation ( in [docs](./docs/))
 
 Explanations of various aspects of using the AVR/ATtiny family of microcontrollers. Some of it AI generated to provide additional guidance. 
 
 ### Table of Contents
 
-#### [asm-group-codes](./docs/asm-group-codes.md)
+#### [asm group codes](./docs/asm-group-codes.md)
 A description as to why *assembly* code register references differ from *C* and how to deal with it.
 
-#### [ATtiny412 Circuit Diagrams](./docs/ATtiny412_Circuit_Diagrams.md)
+#### [ATtiny412: Circuit Diagrams](./docs/ATtiny412_Circuit_Diagrams.md)
 Circuit diagrams and explanations for attaching debugger and serial cable.
 
 #### [ATtiny412 vs ATtiny13A](./docs/ATtiny412_vs_ATtiny13A.md)
 A comparison of the ATtiny412 and the ATtiny13A, as the latter is similar in programming and debugging. [Repo](https://github.com/lkoepsel/ATtiny)
 
-#### [ATtiny412 AVR64DD32 Software Migration](./docs/ATtiny412_AVR64DD32_Software_Migration.md)
-A comparison of the ATtiny412 and the AVR64DD32, as the latter is similar in instruction set. [Repo](https://github.com/lkoepsel/AVR64DD32)
+#### [ATtiny412: AVR64DD32 Software Migration](./docs/ATtiny412_AVR64DD32_Software_Migration.md)
+A comparison of the ATtiny412 and the AVR64DD32, as the latter is similar in instruction set and was used the create SMC. [Repo](https://github.com/lkoepsel/AVR64DD32)
 
 #### [bit set](./docs/bit_set.md)
-A reminder as to how to set bits dynamically in assembly code as well as enhancements in the new DD AVR family.
+A gentle reminder as to how to set bits dynamically in assembly code as well as enhancements in the new ATtiny family.
 
-#### [ChangingClockFrequency](./docs/ChangingClockFrequency.md)
+#### [Changing the Clock Frequency](./docs/ChangingClockFrequency.md)
 Instructions as to how to change the clock frequency in software.
 
-#### [definitions](./docs/definitions.md)
+#### [Writing Definitions](./docs/definitions.md)
 How to write definitions in assembly language, given the *make* process uses the *C* preprocessor. 
 
-#### [DS references](./docs/DS_references.md)
-How to use the register references found in [ioATtiny412](./docs/ioATtiny412.md).
-
-#### [gdb-dashboard](./docs/gdb-dashboard.md)
+#### [GDB Dashboard](./docs/gdb-dashboard.md)
 Headless terminal debugging for the ATtiny412 with *gdb-dashboard* +  *PyAvrOCD* — the SSH/Raspberry-Pi. Curated AVR register view, centered disassembly, auto-connect. Config files in [`docs/dashboard/`](./docs/dashboard).
 
-#### [iotn412](./docs/iotn412.md)
+#### [ATtiny412 Header file](./docs/iotn412.md)
 Contains all of the symbolic names for registers on the ATtiny412, very important for debugging. 
 
-#### [logic(./docs/logic.md)
+#### [logic](./docs/logic.md)
 A gentle reminder as to how shifts work in assembly language.
 
-#### [VSCodeAVRSetup(./docs/VSCodeAVRSetup.md)
+#### [Vector Table](./docs/vector_table.md)
+Vector table for the ATtiny412.
+
+#### [VS Code AVR Setup](./docs/VSCodeAVRSetup.md)
 This page contains the files needed to be more efficient with VS Code. Install them in the .vscode folder. **They are not tracked by git.**
 
 ## Debugging Setup

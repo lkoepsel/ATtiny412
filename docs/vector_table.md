@@ -1,4 +1,6 @@
-**Neither: the two entries stay in the table as reserved slots.** On the ATtiny412 nothing can trigger them, but they still take up space so that every later vector keeps its correct position.
+# Vector Table Explanation
+
+As the ATtiny412 is using an 8-pin SOIC chip, there is only one port. The vector table shows 3 port vector addresses. **The two entries stay in the table as reserved slots.** On the ATtiny412 nothing can trigger them, but they still take up space so that every later vector keeps its correct position.
 
 The hardware finds each vector by its fixed number. If you removed 4 and 5, `RTC_CNT` (vector 6) would move into slot 4, and everything after it would be wrong too.
 

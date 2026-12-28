@@ -1,4 +1,4 @@
-# ATtiny412: ATtiny13A vs. ATtiny412 
+# ATtiny412 vs ATtiny13A 
 ## ATtiny13A (PDIP-8) vs. ATtiny412 (SOIC-8): Hardware and Software Comparison
 
 Both chips are 8-pin AVR parts, but they belong to different generations. The ATtiny13A is an older classic AVR with 1 KB of flash. The ATtiny412 is a tinyAVR 1-series part with a newer peripheral set and a different programming interface, so the two need different toolchain setups and different assembly code.
