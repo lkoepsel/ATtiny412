@@ -22,10 +22,10 @@ __vectors:
 
 FUNC        reset_handler
 reset_handler:                  ; serves as main_setup
-    sbi     VPORTA_DIR, LED     ; set PF5 as output
+    sbi     VPORTA_DIR, LED     ; set LED as output
 
 main_loop:
-    sbi     VPORTA_IN, LED      ; toggle PF5
+    sbi     VPORTA_IN, LED      ; toggle LED
     delay_16 0                  ; @0 delay maximum, 65536 ticks
     rjmp    main_loop
 ENDFUNC     reset_handler

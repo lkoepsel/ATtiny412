@@ -39,7 +39,7 @@ TARGET = main
 # (typically a shared assembly source from $(LIBDIR), e.g. serial.S).
 SOURCES     = $(wildcard *.c)
 ASM_SOURCES = $(wildcard *.S) $(ASM_LIBS)
-CPPFLAGS    = -DF_CPU=$(F_CPU) -DUSB_BAUD=$(USB_BAUD) ) -I. -I$(LIBDIR)
+CPPFLAGS    = -DF_CPU=$(F_CPU) -DUSB_BAUD=$(USB_BAUD) -I. -I$(LIBDIR)
 
 OBJECTS=$(SOURCES:.c=.o) $(ASM_SOURCES:.S=.o)
 HEADERS=$(wildcard *.h)

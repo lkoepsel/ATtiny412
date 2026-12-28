@@ -18,7 +18,7 @@ AVR_REG_PAIRS = []
 REGS_PER_ROW = 4
 
 AVR_PERIPHERALS = [
-       ("VPORTF.DIR",  0x0014,  1),
-       ("VPORTF.OUT",  0x0015,  1),
-       ("VPORTF.IN",   0x0016,  1),
+       ("VPORTA.DIR",  0x0000,  1),
+       ("VPORTA.OUT",  0x0001,  1),
+       ("VPORTA.IN",   0x0002,  1),
    ]

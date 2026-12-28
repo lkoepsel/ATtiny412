@@ -37,6 +37,28 @@ Pin numbers and functions are from the SOIC-8 multiplexing table in the datashee
 | UPDI | 6 (PA0) | 4 | 3 |
 | GND | 8 | 3 | 2 |
 
+### ATtiny13A Connections for ATMEL-ICE Connector
+
+```
+                ISP Header (2x3)
+              +-------+-------+
+UPDI/BLUE --| 1  ●     ●  2 |--- VTG/RED
+            |         |       |
+       N/C -| 3    ●     ●  4 |--- N/C
+            |         |       |
+        N/C --| 5  ●     ●  6 |--- GND/BLACK
+              +-------+-------+
+                  |||||||
+                  ||||||+-- Pin 6: GND
+                  |||||+--- Pin 5: N/C
+                  ||||+---- Pin 4: N/C
+                  |||+----- Pin 3: N/C
+                  ||+------ Pin 2: VTG (+3.3V)
+                  |+------- Pin 1: UPDI Data
+                  +-------- Notch/Key (orientation)
+```
+
+
 ### Serial Connections
 
 [Adafruit USB to TTL Serial Cable](https://www.adafruit.com/product/954?gad_source=1)
@@ -140,6 +162,16 @@ As the ATtiny412 is using an 8-pin SOIC chip, there is only one port. The vector
 This page contains the files needed to be more efficient with VS Code. Install them in the .vscode folder. **They are not tracked by git.**
 
 ## Debugging Setup
+
+### Atmel-ICE
+
+Atmel-ICE works well, no resistor issues. Used Adafruit 6-pin adapter for connecting and used the connections above for the Atmel-ICE.
+
+Command required:
+```
+pyavrocd --device attiny412 --tool atmelice
+```
+
 ### MPLAB SNAP 
 MPLAB SNAP will program an ATtiny412 over UPDI. Avrdude supports it as `snap_updi` ([MPLAB Snap User's Guide](https://ww1.microchip.com/downloads/en/DeviceDoc/50002787C.pdf); [avrdude manual](https://avrdudes.github.io/avrdude/8.3/avrdude.pdf)).
 
@@ -271,7 +303,7 @@ uv tool upgrade pyavrocd
 
 ```bash
 # terminal 1 -- the GDB server (default port 2000)
-pyavrocd -d t412 -t nedbg -i updi -F 20000000
+pyavrocd --device attiny412 --tool atmelice
 # terminal 2 -- the debugger (auto-connects, flashes, halts at the reset vector)
 cd examples/blink && avr-gdb
 ```
