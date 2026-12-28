@@ -254,7 +254,6 @@ List the register and bit names available to the assembler:
 ```fish
 avr-gcc -mmcu=attiny412 -E -dM -include avr/io.h -x c /dev/null | grep CLKCTRL_
 ```
-````
 
 ## What changed
 
