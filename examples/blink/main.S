@@ -7,6 +7,7 @@
 ; =============================================================
 
 #include <avr/io.h>
+#include "clocks.S"
 #include "registers.S"
 
 ; -------------------- Interrupt vector table --------------------
@@ -21,12 +22,13 @@ __vectors:
 .section .text
 
 FUNC        reset_handler
+    rcall   set_8M
     sbi     VPORTA_DIR, LED     ; set LED as output
 
-main_loop:
+blink_loop:
     sbi     VPORTA_IN, LED      ; toggle LED
     delay_16 0                  ; @0 delay maximum, 65536 ticks
-    rjmp    main_loop
+    rjmp    blink_loop
 ENDFUNC     reset_handler
 
 .section .data

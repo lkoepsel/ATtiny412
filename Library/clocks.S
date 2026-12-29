@@ -41,14 +41,14 @@ set_clock:                              ; temp_17 = MCLKCTRLB value
 d_100cycles:
     sbi   VPORTA_DIR, LED               ; LED as output
 
-main_loop:
+d_100_loop:
     sbi   VPORTA_IN, LED                ; toggle LED every 100 cycles
     nop
     ldi   temp_20, 32
 delay_100:
     dec   temp_20
     brne  delay_100
-    rjmp  main_loop
+    rjmp  d_100_loop
 
 .section .data
 .section .bss

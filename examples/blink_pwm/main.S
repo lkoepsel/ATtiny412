@@ -1,8 +1,8 @@
 ; =============================================================
 ; main  –  Simple, hardware, pulse-width modulation (PWM)
 ;          on Timer/Counter A (TCA0), signal is 61Hz, with variable duty cyle
-; Target : AVR64DD32 @ 4 MHz   (factory default: internal OSCHF, no prescale)
-; Board  : AVR64DD32 Curiosity Nano
+; Target : ATtiny412 @ 4 MHz   (factory default: internal OSCHF, no prescale)
+; Board  : ATtiny412 SOIC 
 ; Build  : freestanding (-nostartfiles -nostdlib)
 ;          file owns the interrupt vector table and the reset/setup code.
 ;
@@ -28,12 +28,9 @@
 ; =============================================================
 
 #include <avr/io.h>
+#include "clocks.S"
 #include "registers.S"
 
-; ---------- Pin / register aliases ----------
-; 17.3.6 TCAn Pin Position
-;   Name: TCAROUTEA
-;   Offset: 0x07
 ;   Reset: 0x00 - WO0 - WO5 => PA0 - PA5, default, TCA0 signals to go to PORTA
 #define WO2_PIN     2                                   // PA2 == TCA0 WO2
 #define WGM_SINGLESLOPE  (0x3 << TCA_SINGLE_WGMODE_gp)  // CTRLB: single-slope PWM
@@ -53,9 +50,10 @@ __vectors:
 .section .text
 
 reset_handler:
+    rcall   set_4M
     ; --- PA2 defaults as WO2 output, see TCAROUTEA
     ; 1. Set PA2 as output for WO2 waveform
-    sbi     VPA_DIR, WO2_PIN
+    sbi     VPORTA_DIR, WO2_PIN
 
     ; --- TCA0 SINGLE (16-bit) Normal operation single-slope PWM on WO2 ---
     ; 2. load the period (PER)

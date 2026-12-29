@@ -98,27 +98,9 @@ plain `gdb` anywhere else is untouched. No per-example `.gdbinit` files.
 
 `~/.gdbinit.d/` is auto-sourced by gdb-dashboard: `.py` files load as Python
 modules, everything else as GDB scripts.
-3. Create a *bloom.yaml* file specifically for the *AVR64DD32 Curiosity Nano*:
 
-```yaml
-environments:
-  default:
-    shutdown_post_debug_session: false
-    tool:
-      name: "curiosity_nano"
-    target:
-      name: "avr64dd32"
-      physical_interface: "updi"
-      hardware_breakpoints: true
-    server:
-      name: "avr_gdb_rsp"
-      ip_address: "127.0.0.1"
-      port: 1442
-```
-
-4. **macOS only** — *Bloom* is Linux-only, so install *PyAvrOCD* as the GDB
-   server instead (no `bloom.yaml` needed; the target is given on the command
-   line). `avr-gdb` **must** have Python support or none of the modules above
+3. **macOS only** — install *PyAvrOCD* as the GDB
+   server instead. `avr-gdb` **must** have Python support or none of the modules above
    will load — PyAvrOCD's own prebuilt `avr-gdb` does **not**, so take the tap's:
 
    ```sh
@@ -131,24 +113,12 @@ environments:
 
 Two terminals. **Linux (Bloom)** — or `bloom &`:
 
-```sh
-# terminal 1 -- the GDB server
-cd examples/blink && bloom
-```
-```sh
-# terminal 2 -- the debugger (no banner, auto-connects, clean dashboard)
-cd examples/blink && avr-gdb
-(gdb) si           # step one instruction; all panes repaint automatically
-(gdb) c            # run;  Ctrl-C to halt (or set a breakpoint)
-```
 
-**macOS (PyAvrOCD)** — identical, only the server changes. It listens on port
-**2000** and takes the target on the command line:
+**PyAvrOCD** — identical, only the server changes. It listens on port
 
 ```sh
 # terminal 1 -- the GDB server (-t atmelice for a bare AVR64DD28)
-pyavrocd -d avr64dd32 -t nedbg -i updi -F 4000000
-```
+pyavrocd --device attiny412 --tool atmelice```
 ```sh
 # terminal 2 -- the debugger (no banner, auto-connects, clean dashboard)
 cd examples/blink && avr-gdb

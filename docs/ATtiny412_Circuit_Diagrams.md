@@ -225,7 +225,6 @@ That is why J2 has a direct UPDI pin and a VCC pin. To use the Nano as the probe
 [^3]: [What is the maximum current from 3.3V on header? - Raspberry Pi Forums](https://forums.raspberrypi.com/viewtopic.php?t=286970) (1%)
 [^4]: [AVR-Guidance/UPDI/jtag2updi.md at master · SpenceKonde/AVR-Guidance · GitHub](https://github.com/SpenceKonde/AVR-Guidance/blob/master/UPDI/jtag2updi.md) (25%)
 [^5]: [Rev. 1.8 1/17 | Copyright © 2017 by Silicon Laboratories | CP2102/9 CP2102/9](https://www.silabs.com/documents/public/data-sheets/CP2102-9.pdf) (1%)
-[^6]: [AVR64DD32 Curiosity Nano Hardware User Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/UserGuides/AVR64DD32CNANO-Prel-HW-UserGuide-DS50003323.pdf) (45%)
 [^7]: [Debug probes - PyAvrOCD](https://pyavrocd.io/v2.1/supported-debuggers/) (13%)
 
 ## Initial Circuit Diagram
