@@ -68,7 +68,7 @@ FUNC init_serial
     ; ldi     temp_16, (3 << PORTMUX_USART0_gp)    ; ALT3 -> PD4 TX / PD5 RX (Nano CDC)
     ; sts     PORTMUX_USARTROUTEA, temp_16
 
-    ; --- 2. PD4 (TX) as output; PD5 (RX) stays input (default) ---
+    ; --- 2. PA6 (TX) as output; PA7 (RX) stays input (default) ---
     ldi     temp_16, (1 << PA6)          ; PIN4 = PD4 = TX
     sts     PORTA_DIRSET, temp_16
 
@@ -80,7 +80,7 @@ FUNC init_serial
 
     ; --- 4. Enable transmitter and receiver ---
     ;     USART0.CTRLB: TXEN and RXEN bits.
-    ldi     temp_16, USART_TXEN_bm | USART_RXEN_bm
+    ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
     sts     USART0_CTRLB, temp_16
 
     ; CTRLC defaults to async 8N1 at reset, so no write needed for that here.
