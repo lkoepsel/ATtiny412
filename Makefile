@@ -34,71 +34,23 @@ TARGET = main
 ## Or name it automatically after the enclosing directory
 # TARGET = $(lastword $(subst /, ,$(CURDIR)))
 
-# Sources: all .c in the current example directory; .S files in the current
-# directory plus anything the example's local Makefile lists in ASM_LIBS
+# Sources: assembly code in .S files in the current directory
 # (typically a shared assembly source from $(LIBDIR), e.g. serial.S).
-SOURCES     = $(wildcard *.c)
-ASM_SOURCES = $(wildcard *.S) $(ASM_LIBS)
+ASM_SOURCES = $(wildcard *.S)
 CPPFLAGS    = -DF_CPU=$(F_CPU) -DUSB_BAUD=$(USB_BAUD) -I. -I$(LIBDIR)
 
-OBJECTS=$(SOURCES:.c=.o) $(ASM_SOURCES:.S=.o)
-HEADERS=$(wildcard *.h)
+OBJECTS= $(ASM_SOURCES:.S=.o)
 DEPS=$(ASM_SOURCES:.S=.d)
 
-## Link model — auto-detected, override in a local Makefile if needed.
-## An example with no .c sources is "freestanding": it owns its own vector
-## table and reset code, so it links without the C runtime (matches the old
-## Makefile.asm). Any .c source means a normal runtime-linked build.
-ifeq ($(strip $(SOURCES)),)
-  FREESTANDING ?= 1
-else
-  FREESTANDING ?= 0
-endif
-
 ## Compilation options, type man avr-gcc if you're curious.
-
-# use below to setup gdb and debugging
-CFLAGS = -Og -ggdb3 -std=gnu99 -Wall -Wundef -Werror -Wno-aggressive-loop-optimizations
-# added to ensure C does not use r9:r8, as it is the assembly sys_clock ticks counter (see ./docs/sysclock_regpair.md)
-CFLAGS += -ffixed-r8 -ffixed-r9
-# Use below to optimize size
-# CFLAGS = -Os -g -std=gnu99 -Wall
-## Use short (8-bit) data types
-CFLAGS += -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums
-## Splits up object files per function
-CFLAGS += -ffunction-sections -fdata-sections
-# if attempting to use %S format specification (strings in progmem), uncomment next line
-CFLAGS += -Wno-format
-ifeq ($(FREESTANDING),1)
-## Freestanding (assembly) link: no C runtime, no startup files. The example's
-## own main.S provides the vector table and reset handler (was Makefile.asm).
 LDFLAGS = -nostartfiles -nostdlib
-## The C runtime carries the .note.gnu.avr.deviceinfo section (flash/RAM sizes
-## and device name) that `objdump -Pmem-usage` and debuggers read. Freestanding
-## links drop it, so extract just that note from the device's crt and link it
-## back in -- it is not loadable, so the flashed .hex is unchanged.
 DEVICEINFO_CRT := $(shell $(CC) -mmcu=$(MCU) -print-file-name=crt$(MCU).o)
-else
-LDFLAGS = -Wl,-Map,$(TARGET).map
-## Optional, but often ends up with smaller code
-LDFLAGS += -Wl,--gc-sections
-endif
-# Uncomment line below to add timestamp wrapper to printf() OR
-# Comment line below, if  undefined reference to `__wrap_printf'
-# LDFLAGS += -Wl,--wrap=printf
-## Relax shrinks code even more, but makes disassembly messy
-## LDFLAGS += -Wl,--relax
-## LDFLAGS += -Wl,-u,vfprintf -lprintf_flt -lm  ## for floating-point printf
-## LDFLAGS += -Wl,-u,vfprintf -lprintf_min      ## for smaller printf
+
+
 ## A modern avr-gcc/avr-libc (>= ~14) ships the AVR-Dx device specs, io
 ## headers, and libs, so -mmcu=$(MCU) is all that's needed. (Older toolchains
 ## that don't know these parts would require an in-repo DFP; not supported.)
 TARGET_ARCH = -mmcu=$(MCU)
-
-## Explicit pattern rules:
-##  To make .o files from .c files
-%.o: %.c $(HEADERS) Makefile
-	 $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c -o $@ $<;
 
 ## Assemble .S files (uppercase S runs the C preprocessor first).
 ## -MMD -MP generate per-object header dependencies (was Makefile.asm).
@@ -111,12 +63,8 @@ TARGET_ARCH = -mmcu=$(MCU)
 ## 4.4 doesn't classify the generated object as an intermediate and delete it
 ## mid-build. The note isn't loadable, so the flashed .hex is unchanged.
 $(TARGET).elf: $(OBJECTS)
-ifeq ($(FREESTANDING),1)
 	$(OBJCOPY) -j .note.gnu.avr.deviceinfo $(DEVICEINFO_CRT) deviceinfo.o
 	$(CC) $(LDFLAGS) $(TARGET_ARCH) $(OBJECTS) deviceinfo.o $(LDLIBS) -o $@
-else
-	$(CC) $(LDFLAGS) $(TARGET_ARCH) $(OBJECTS) $(LDLIBS) -o $@
-endif
 
 %.hex: %.elf
 	 $(OBJCOPY) -j .text -j .data -O ihex $< $@
@@ -147,12 +95,6 @@ complete: clean_all compile size
 
 compile: $(TARGET).hex
 
-stack: CFLAGS += -fstack-usage
-stack: $(TARGET).hex
-
-static:
-	cppcheck --std=c99 --platform=avr8 --enable=all --suppressions-list=$(DEPTH)suppressions.txt . 2> cppcheck.txt
-
 env:
 	@echo "MCU:"  $(MCU)
 	@echo "SERIAL:"  $(SERIAL)
@@ -162,7 +104,7 @@ env:
 	@echo "PROGRAMMER_TYPE:"  $(PROGRAMMER_TYPE)
 	@echo "PROGRAMMER_ARGS:"  $(PROGRAMMER_ARGS)
 	@echo
-	@echo "Source files:"   $(SOURCES)
+	@echo "Source files:"   $(ASM_SOURCES)
 	@echo
 
 help:

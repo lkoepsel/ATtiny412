@@ -1,7 +1,7 @@
 ; =============================================================
 ; main  –  Demonstrate changing clock frequency and 
 ;          blink on-board LED at 100 clock cycles.
-; Target : ATtiny412 @ 8 MHz (default) 100 cycles => 12.5us (50kHz)
+; Target : ATtiny412 @ 8 MHz (default) 100 cycles => 40kHz
 ; Board  : ATtiny412 SOIC board
 ; =============================================================
 
@@ -21,7 +21,7 @@ __vectors:
 .type   reset_handler, @function
 reset_handler:
     rcall   set_8M         ; set clock frequency
-    rjmp    d_100cycles     ; toggle LED pin at 100 cycles (50kHz)
+    rjmp    d_100cycles     ; toggle LED pin at 100 cycles
 
 .section .data
 .section .bss

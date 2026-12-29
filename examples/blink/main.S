@@ -1,7 +1,7 @@
 ; =============================================================
 ; main  –  Blink the user LED on PF5 at ~7.6 Hz (≈65.5 ms on / 65.5 ms off)
-; Target : AVR64DD32 @ 4 MHz
-; Board  : AVR64DD32 Curiosity Nano — LED0 is wired to PF5 (pin 5L)
+; Target : ATtiny412 @ 8 MHz
+; Board  : ATtiny412 SOIC — LED is wired to LED (registers.S)
 ; Program is designed to be the most simple version,
 ; it does use registers for names and delay macros
 ; =============================================================

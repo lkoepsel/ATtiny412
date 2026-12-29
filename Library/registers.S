@@ -1,4 +1,4 @@
-; AVR64DD32 
+; ATtiny412 
 ; Register and other definitions required for assembly files
 #ifndef REGISTERS_S
 #define REGISTERS_S
@@ -8,7 +8,7 @@
 #define PA1         1                           // PA1 == pin 4/spare
 #define PA2         2                           // PA2 == pin 5/spare
 #define PA3         3                           // PA3 == pin 7/spare
-#define PA6         5                           // PA6 == pin 2/spare
+#define PA6         6                           // PA6 == pin 2/spare
 #define PA7         7                           // PA7 == pin 3/spare
 #define LED         PA1                         // PA1 == LED 
 
