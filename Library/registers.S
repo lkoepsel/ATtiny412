@@ -57,8 +57,8 @@
 #define Z_31_hi     r31     // Z register for program memory hi
 
 ; data stack operations
-#define hw_stack_size       0x40
-#define data_stack_size     0x40
+#define hw_stack_size       0x10
+#define data_stack_size     0x10
 #define data_stack_TOS  RAMEND-hw_stack_size
 ; initialize data stack to sit below hw stack
 .macro  init_datastack

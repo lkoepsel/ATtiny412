@@ -30,9 +30,10 @@
 ;
 ;  Defaults below: 4 MHz / 9600 baud. Change BAUD_VAL to match your setup.
 ; --------------------------------------------------------------------
-;#define BAUD_VAL  3333 // 4 MHz, 9600 baud  (cpp keeps ';' in a #define, so use //)
-#define BAUD_VAL    278   // 8 MHz, 115200 baud  (cpp keeps ';' in a #define, so use //)
-#define BITS_8N1    0x03  // 8N1 for data bits
+#define BAUD_VAL  3333 // 8 MHz, 9600 baud  
+;#define BAUD_VAL    278   // 8 MHz, 115200 baud 
+#define TX_PIN      PA6
+#define RX_PIN      PA7
 
 .macro print text_msg
     ldi     Z_30_lo, lo8(\text_msg)
@@ -70,8 +71,9 @@ FUNC init_serial
     ; sts     PORTMUX_USARTROUTEA, temp_16
 
     ; --- 2. PA6 (TX) as output; PA7 (RX) stays input (default) ---
-    ldi     temp_16, (1 << PA6)          ; PIN4 = PD4 = TX
+    ldi     temp_16, (1 << TX_PIN | 1 << PA1)       
     sts     PORTA_DIRSET, temp_16
+    sbi     VPORTA_OUT, (0 << TX_PIN)
 
     ; --- 3. Baud rate: 16-bit write, low then high ---
     ldi     temp_16, lo8(BAUD_VAL)
@@ -84,9 +86,8 @@ FUNC init_serial
     ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
     sts     USART0_CTRLB, temp_16
 
-    ; CTRLC defaults to async 8N1 at reset, so no write needed for that here.
-    ldi     temp_16, BITS_8N1
-    sts     USART0_CTRLC, temp_16
+    ; CTRLC defaults to async 8N1 (0x3) at reset, so no write needed
+
     ret
 ENDFUNC init_serial
 ; --------------------------------------------------------------------
@@ -100,7 +101,13 @@ FUNC char_write
     sbrs    temp_16, USART_DREIF_bp     ; skip next when DRE flag set (ready)
     rjmp    1b
     ; --- write the byte; this clears DREIF and starts transmission ---
+sending:
     sts     USART0_TXDATAL, char_24
+
+    lds     temp_16, USART0_STATUS
+    sbrc    temp_16, USART_TXCIF_bp     ; skip next, TXCIF flag clear (tx complete)
+    sbi     VPORTA_IN, LED      ; toggle LED
+
     ret
 ; --------------------------------------------------------------------
 ENDFUNC char_write

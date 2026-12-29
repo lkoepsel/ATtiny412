@@ -62,13 +62,18 @@ main_setup:
     rcall   init_serial
 
     ; prompt to show terminal is live
-    ldi     Z_30_lo, lo8(prompt)
-    ldi     Z_31_hi, hi8(prompt)
-    rcall   flash_write
+;    ldi     Z_30_lo, lo8(prompt)
+;    ldi     Z_31_hi, hi8(prompt)
+;    rcall   flash_write
+
+    init_datastack              ; use data_stack 
+    clear_datastack             ; clear data_stack for easier debugging
+    init_datastack              ; reset after clearing stack
 
 ; simple echo loop to test read/write char
 echo_loop:
     rcall   char_read
+    pushd   char_24
     rcall   char_write
     rjmp    echo_loop
 
