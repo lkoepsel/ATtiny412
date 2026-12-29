@@ -1,77 +1,54 @@
 ; =============================================================
-; main  –  Change the system clock freq on the AVR64DD32
-; Default : AVR64DD32 @ 4 Mhz
-; Target : AVR64DD32 @ 24 Mhz
-; Clock defaults to 4Mhz, for a different freq below needs to be called
-;    CLKCTRL_FRQSEL_1M_gv           = 0x00,  /* 1 MHz system clock */
-;    CLKCTRL_FRQSEL_4M_gv           = 0x03,  /* 4 MHz system clock (default) */
-;    CLKCTRL_FRQSEL_8M_gv           = 0x05,  /* 8 MHz system clock */
-;    CLKCTRL_FRQSEL_16M_gv          = 0x07,  /* 16 MHz system clock */
-;    CLKCTRL_FRQSEL_24M_gv          = 0x09   /* 24 MHz system clock */
+; clocks.S - Change the system clock freq on the ATtiny412
+; Default : 3.333 MHz (20 MHz / 6 prescaler)
+; Target  : 8 MHz (16 MHz / 2 prescaler)
+; Requires the 16 MHz oscillator fuse, set once per chip:
+; avrdude -c atmelice_updi -P usb -p t412 -U fuse2:w:0x01:m
 ; =============================================================
 
 #include <avr/io.h>
 #include "registers.S"
 
-.section .text               ; ensure code lands in flash, not a leftover section
+// Use // for comments on #define lines, never ;
+#define CCP_IOREG   0xD8    // key for protected I/O registers
+#define PDIV_2X     0x00    // divide by 2
+#define PDIV_4X     0x01    // divide by 4
+#define PDIV_16X    0x03    // divide by 16
 
-.global  set_1M
-set_1M:                      ; set clock to 1Mhz
-; CLKCTRL_FRQSEL_1M_gc          = (CLKCTRL_FRQSEL_1M_gv << CLKCTRL_FRQSEL_gp)          
-    ldi   temp_17, (0x00 << CLKCTRL_FRQSEL_gp)
+.section .text
+
+.global set_1M
+set_1M:                                 ; 16 MHz / 16
+    ldi   temp_17, (PDIV_16X << CLKCTRL_PDIV_gp) | CLKCTRL_PEN_bm
     rjmp  set_clock
 
-.global  set_4M
-set_4M:                      ; set clock to 4Mhz
-; CLKCTRL_FRQSEL_4M_gc          = (CLKCTRL_FRQSEL_4M_gv << CLKCTRL_FRQSEL_gp)          
-    ldi   temp_17, (0x03 << CLKCTRL_FRQSEL_gp)
+.global set_4M
+set_4M:                                 ; 16 MHz / 4
+    ldi   temp_17, (PDIV_4X << CLKCTRL_PDIV_gp) | CLKCTRL_PEN_bm
     rjmp  set_clock
 
-.global  set_8M
-set_8M:                      ; set clock to 8Mhz
-; CLKCTRL_FRQSEL_8M_gc          = (CLKCTRL_FRQSEL_8M_gv << CLKCTRL_FRQSEL_gp)          
-    ldi   temp_17, (0x05 << CLKCTRL_FRQSEL_gp)
-    rjmp  set_clock
+.global set_8M
+set_8M:                                 ; 16 MHz / 2
+    ldi   temp_17, (PDIV_2X << CLKCTRL_PDIV_gp) | CLKCTRL_PEN_bm
 
-.global  set_16M
-set_16M:                      ; set clock to 16Mhz
-; CLKCTRL_FRQSEL_16M_gc          = (CLKCTRL_FRQSEL_16M_gv << CLKCTRL_FRQSEL_gp)          
-    ldi   temp_17, (0x07 << CLKCTRL_FRQSEL_gp)
-    rjmp  set_clock
-
-.global  set_24M
-set_24M:                      ; set clock to 24Mhz
-; CLKCTRL_FRQSEL_24M_gc          = (CLKCTRL_FRQSEL_24M_gv << CLKCTRL_FRQSEL_gp)          
-    ldi   temp_17, (0x09 << CLKCTRL_FRQSEL_gp)
-
-set_clock:
-; --- Set OSCHF to CLKCTRL_FRQSEL value ---
-; CCP_IOREG_gc (CCP_IOREG_gv << CPU_CCP_gp) = (0xD8 << 0) signature for protected I/O
-    ldi   temp_16, (0xD8 << 0)
-    out   CCP, temp_16                   ; arm CCP (4-cycle window starts)
-    sts   CLKCTRL_OSCHFCTRLA, temp_17    ; write within 4 cycles
-
-; --- Disable prescaler: run main clock at desired frequency ---
-    ldi   temp_16, (0xD8 << 0)
-    ldi   temp_17, 0x00                  ; PEN = 0
-    out   CCP, temp_16
+set_clock:                              ; temp_17 = MCLKCTRLB value
+    ldi   temp_16, CCP_IOREG
+    out   CPU_CCP, temp_16              ; unlock for 4 instructions
     sts   CLKCTRL_MCLKCTRLB, temp_17
     ret
 
 .type   d_100cycles, @function
-d_100cycles:                      ; serves as main_setup
-    sbi     VPF_DIR, LED            ; LED as output
+d_100cycles:
+    sbi   VPORTA_DIR, LED               ; LED as output
 
 main_loop:
-    sbi     VPF_IN, LED  ; toggle LED
-
-; ---- busy-wait delay, ~25us at 4 MHz (≈100 cycles) ----
+    sbi   VPORTA_IN, LED                ; toggle LED every 100 cycles
     nop
-    ldi  temp_20, 32     ; 1 cycle, runs once
+    ldi   temp_20, 32
 delay_100:
-    dec  temp_20         ; 1 cycle
-    brne delay_100       ; 2 cycles when it branches, 1 when it falls through
-    rjmp    main_loop
+    dec   temp_20
+    brne  delay_100
+    rjmp  main_loop
 
 .section .data
 .section .bss

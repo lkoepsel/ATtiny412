@@ -20,7 +20,7 @@ __vectors:
 
 .type   reset_handler, @function
 reset_handler:
-    rcall   set_24M         ; set clock frequency
+    rcall   set_8M         ; set clock frequency
     rjmp    d_100cycles     ; toggle LED pin at 100 cycles
 
 .section .data

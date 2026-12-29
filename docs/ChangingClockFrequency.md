@@ -153,8 +153,8 @@ timers, because their timing depends on this clock.
 ```asm
 #include <avr/io.h>
 
-#define CCP_IOREG   0xD8                ; key for protected I/O registers
-#define PDIV_2X     0x00                ; divide-by-2 code
+#define CCP_IOREG   0xD8                // key for protected I/O registers
+#define PDIV_2X     0x00                // divide-by-2 code
 
     ldi   r16, CCP_IOREG
     ldi   r17, (PDIV_2X << CLKCTRL_PDIV_gp) | CLKCTRL_PEN_bm
