@@ -31,8 +31,8 @@
 #include "clocks.S"
 #include "registers.S"
 
-;   Reset: 0x00 - WO0 - WO5 => PA0 - PA5, default, TCA0 signals to go to PORTA
-#define WO2_PIN     2                                   // PA2 == TCA0 WO2
+;   Reset: 0x00 - WO0 - WO2 => PA3, PA1 - PA2, default, TCA0 signals to go to PORTA
+#define WO2_PIN     PA2                                 // PA2 == TCA0 WO2
 #define WGM_SINGLESLOPE  (0x3 << TCA_SINGLE_WGMODE_gp)  // CTRLB: single-slope PWM
 
 ; ---------- PWM parameters ----------

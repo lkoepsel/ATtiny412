@@ -30,8 +30,8 @@
 ;
 ;  Defaults below: 4 MHz / 9600 baud. Change BAUD_VAL to match your setup.
 ; --------------------------------------------------------------------
-;#define BAUD_VAL  1667 // 4 MHz, 9600 baud  (cpp keeps ';' in a #define, so use //)
-#define BAUD_VAL  833 // 24 MHz, 115200 baud  (cpp keeps ';' in a #define, so use //)
+;#define BAUD_VAL  3333 // 4 MHz, 9600 baud  (cpp keeps ';' in a #define, so use //)
+#define BAUD_VAL  278 // 8 MHz, 115200 baud  (cpp keeps ';' in a #define, so use //)
 
 .macro print text_msg
     ldi     Z_30_lo, lo8(\text_msg)
@@ -65,12 +65,12 @@ FUNC init_serial
     ;     The *_gc group codes live in a C enum in modern avr-libc, so the
     ;     assembler can't see them -- build the value from the *_gp #define
     ;     instead.  (ALT3 value = 3; ALT1 = PA4/PA5, the wrong pins.)
-    ldi     temp_16, (3 << PORTMUX_USART0_gp)    ; ALT3 -> PD4 TX / PD5 RX (Nano CDC)
-    sts     PORTMUX_USARTROUTEA, temp_16
+    ; ldi     temp_16, (3 << PORTMUX_USART0_gp)    ; ALT3 -> PD4 TX / PD5 RX (Nano CDC)
+    ; sts     PORTMUX_USARTROUTEA, temp_16
 
     ; --- 2. PD4 (TX) as output; PD5 (RX) stays input (default) ---
-    ldi     temp_16, (1 << 4)          ; PIN4 = PD4 = TX
-    sts     PORTD_DIRSET, temp_16
+    ldi     temp_16, (1 << PA6)          ; PIN4 = PD4 = TX
+    sts     PORTA_DIRSET, temp_16
 
     ; --- 3. Baud rate: 16-bit write, low then high ---
     ldi     temp_16, lo8(BAUD_VAL)

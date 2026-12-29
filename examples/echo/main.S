@@ -58,7 +58,7 @@ reset_handler:
 ; main – application logic starts here
 ; --------------------------------------------------------------------
 main_setup:
-    rcall   set_24M              ; serial comms requires 4M clock
+    rcall   set_8M              ; serial comms requires 8M clock
     rcall   init_serial
 
     ; prompt to show terminal is live
