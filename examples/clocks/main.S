@@ -1,8 +1,8 @@
 ; =============================================================
 ; main  –  Demonstrate changing clock frequency and 
 ;          blink on-board LED at 100 clock cycles.
-; Target : AVR64DD32 @ 4 MHz (default) 100 cycles => 25us
-; Board  : AVR64DD32 Curiosity Nano
+; Target : ATtiny412 @ 8 MHz (default) 100 cycles => 12.5us (50kHz)
+; Board  : ATtiny412 SOIC board
 ; =============================================================
 
 #include <avr/io.h>
@@ -21,7 +21,7 @@ __vectors:
 .type   reset_handler, @function
 reset_handler:
     rcall   set_8M         ; set clock frequency
-    rjmp    d_100cycles     ; toggle LED pin at 100 cycles
+    rjmp    d_100cycles     ; toggle LED pin at 100 cycles (50kHz)
 
 .section .data
 .section .bss

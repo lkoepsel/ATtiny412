@@ -21,7 +21,6 @@ __vectors:
 .section .text
 
 FUNC        reset_handler
-reset_handler:                  ; serves as main_setup
     sbi     VPORTA_DIR, LED     ; set LED as output
 
 main_loop:
