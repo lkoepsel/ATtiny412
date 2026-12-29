@@ -31,7 +31,8 @@
 ;  Defaults below: 4 MHz / 9600 baud. Change BAUD_VAL to match your setup.
 ; --------------------------------------------------------------------
 ;#define BAUD_VAL  3333 // 4 MHz, 9600 baud  (cpp keeps ';' in a #define, so use //)
-#define BAUD_VAL  278 // 8 MHz, 115200 baud  (cpp keeps ';' in a #define, so use //)
+#define BAUD_VAL    278   // 8 MHz, 115200 baud  (cpp keeps ';' in a #define, so use //)
+#define BITS_8N1    0x03  // 8N1 for data bits
 
 .macro print text_msg
     ldi     Z_30_lo, lo8(\text_msg)
@@ -84,6 +85,8 @@ FUNC init_serial
     sts     USART0_CTRLB, temp_16
 
     ; CTRLC defaults to async 8N1 at reset, so no write needed for that here.
+    ldi     temp_16, BITS_8N1
+    sts     USART0_CTRLC, temp_16
     ret
 ENDFUNC init_serial
 ; --------------------------------------------------------------------
