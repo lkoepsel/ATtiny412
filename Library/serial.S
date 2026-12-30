@@ -83,7 +83,8 @@ FUNC init_serial
 
     ; --- 4. Enable transmitter and receiver ---
     ;     USART0.CTRLB: TXEN and RXEN bits.
-    ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
+    ; ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
+    ldi     temp_16,  USART_TXEN_bm | USART_RXEN_bm
     sts     USART0_CTRLB, temp_16
 
     ; CTRLC defaults to async 8N1 (0x3) at reset, so no write needed
