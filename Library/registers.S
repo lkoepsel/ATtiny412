@@ -5,7 +5,7 @@
 
 ; ---------- Pin / register aliases ----------
 #define PA0         0                           // PA0 == pin 6/UPDI
-#define PA1         1                           // PA1 == pin 4/spare
+#define PA1         1                           // PA1 == pin 4/LED
 #define PA2         2                           // PA2 == pin 5/spare
 #define PA3         3                           // PA3 == pin 7/spare
 #define PA6         6                           // PA6 == pin 2/spare

@@ -63,8 +63,9 @@
 .global init_serial
 FUNC init_serial
     ; --- 1. PA6 (TX) as output; PA7 (RX) stays input (default) ---
-    ldi     temp_16, (1 << TX_PIN | 1 << PA1)       
+    ldi     temp_16, (1 << TX_PIN | 1 << LED)       
     sts     PORTA_DIRSET, temp_16
+    sbi     VPORTA_OUT, TX_PIN      ; set TX high, to avoid garbage char
 
     ; --- 2. Baud rate: 16-bit write, low then high ---
     ldi     temp_16, lo8(BAUD_VAL)
@@ -145,6 +146,14 @@ FUNC char_read
     ret
 ENDFUNC char_read
 
+; --------------------------------------------------------------------
+;  tx_test - use to generate a sq wave of 4.8kHz at 9600 baud to test TX pin
+; --------------------------------------------------------------------
+FUNC tx_test
+    ldi     char_24, 'U'
+    rcall   char_write
+    rjmp    tx_test
+ENDFUNC tx_test
 ; ====================================================================
 ;  DATA / BSS
 ; ====================================================================
