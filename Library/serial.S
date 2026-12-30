@@ -98,9 +98,6 @@ sending:
     sbi     VPORTA_IN, LED      ; toggle LED
     sts     USART0_TXDATAL, char_24
 
-    ;lds     temp_16, USART0_STATUS
-    ;sbrc    temp_16, USART_TXCIF_bp     ; skip next, TXCIF flag clear (tx complete)
-
     ret
 ; --------------------------------------------------------------------
 ENDFUNC char_write
