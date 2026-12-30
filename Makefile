@@ -80,7 +80,7 @@ $(TARGET).elf: $(OBJECTS)
 -include $(DEPS)
 
 ## These targets don't have files named after them
-.PHONY: all disassemble disasm eeprom size clean clean_all build_all squeaky_clean flash
+.PHONY: all disassemble disasm eeprom size clean clean_all build_all squeaky_clean flash check_freq
 
 .PHONY: functions
 functions: main.elf
@@ -108,17 +108,19 @@ env:
 	@echo
 
 help:
-	@echo "make compile - compile only (Arduino verify)"
-	@echo "make flash - show program size and flash to board (Arduino upload)"
+	@echo "make build_all - build every examples/ folder and report failures"
+	@echo "make check_freq - read and print fuse for chip frequency"
 	@echo "make clean - delete all non-source files in folder"
 	@echo "make clean_all - delete all non-source files including in Library"
 	@echo "make clean_examples - delete all non-source example files"
-	@echo "make build_all - build every examples/ folder and report failures"
 	@echo "make complete - delete all .o files in folder & Library then compile, for complete rebuild/upload"
-	@echo "make verbose - make flash with more programming information for debugging upload"
+	@echo "make compile - compile only (Arduino verify)"
 	@echo "make env - print active env.make variables"
+	@echo "make flash - show program size and flash to board (Arduino upload)"
 	@echo "make functions - print functions found in file main.S"
+	@echo "make env - print active env.make variables"
 	@echo "make size - print size information of elf file"
+	@echo "make verbose - make flash with more programming information for debugging upload"
 	@echo "make help - print this message"
 
 # Optionally create listing file from .elf
@@ -189,3 +191,7 @@ flash_eeprom: $(TARGET).eeprom
 
 avrdude_terminal:
 	$(AVRDUDE) -c $(PROGRAMMER_TYPE) -p $(MCU) $(PROGRAMMER_ARGS) -t
+
+check_freq:
+	$(AVRDUDE) -c $(PROGRAMMER_TYPE) -p $(MCU) $(PROGRAMMER_ARGS) -U fuse2:r:-:h
+		@echo "01 = 16 MHz, 10 = 20 MHz"

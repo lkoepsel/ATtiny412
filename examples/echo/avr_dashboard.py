@@ -15,11 +15,15 @@ REGS_PER_ROW = 4
 # Memory-mapped peripheral registers to show: (name, address, width_bytes).
 # Empty by default; an example's avr_dashboard.py fills this in (e.g. USART0).
 AVR_PERIPHERALS = [
+       ("VPORTA.DIR",  0x0000,  1),
+       ("VPORTA.OUT",  0x0001,  1),
+       ("VPORTA.IN",   0x0002,  1),
        ("USART0.RXDATAL", 0x0800, 1),
        ("USART0.RXDATAH", 0x0801, 1),
-       ("USART0.TXDATAL", 0x0802, 1),   # live counter
-       ("USART0.TXDATAH", 0x0803, 1),   # period -> frequency
-       ("USART0.STATUS",  0x0804, 1),   # compare -> duty on WO2
+       ("USART0.TXDATAL", 0x0802, 1),   
+       ("USART0.TXDATAH", 0x0803, 1),   
+       ("USART0.STATUS",  0x0804, 1),   
+       ("USART0.BAUD",  0x0808, 2),   
    ]
    
 

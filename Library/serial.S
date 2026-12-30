@@ -66,6 +66,7 @@ FUNC init_serial
     ldi     temp_16, (1 << TX_PIN | 1 << LED)       
     sts     PORTA_DIRSET, temp_16
     sbi     VPORTA_OUT, TX_PIN      ; set TX high, to avoid garbage char
+    sbi     VPORTA_OUT, LED
 
     ; --- 2. Baud rate: 16-bit write, low then high ---
     ldi     temp_16, lo8(BAUD_VAL)
