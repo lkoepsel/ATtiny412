@@ -95,6 +95,7 @@ FUNC char_write
     rjmp    1b
     ; --- write the byte; this clears DREIF and starts transmission ---
 sending:
+    sbi     VPORTA_IN, LED      ; toggle LED
     sts     USART0_TXDATAL, char_24
 
     ;lds     temp_16, USART0_STATUS
@@ -143,7 +144,6 @@ FUNC char_read
     rjmp    1b
     ; --- read the received byte (clears RXCIF) ---
     lds     char_24, USART0_RXDATAL
-    sbi     VPORTA_IN, LED      ; toggle LED
     ret
 ENDFUNC char_read
 
@@ -155,6 +155,21 @@ FUNC tx_test
     rcall   char_write
     rjmp    tx_test
 ENDFUNC tx_test
+
+; --------------------------------------------------------------------
+;  rx_test - use to determine if RX pin is working
+;   hi then lo: signal reaching chip, functioning properly
+;   stays high: typing isn't reaching RX pin
+;   Low immediately: circuit problem
+; --------------------------------------------------------------------
+FUNC rx_test
+    sbi   VPORTA_OUT, LED      ; pin 4 high
+1:  sbic  VPORTA_IN, RX_PIN    ; skip next when PA7 goes low
+    rjmp  1b
+    cbi   VPORTA_OUT, LED      ; saw a low: pin 4 goes low and stays
+2:  rjmp  2b
+ENDFUNC rx_test
+
 ; ====================================================================
 ;  DATA / BSS
 ; ====================================================================
