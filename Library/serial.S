@@ -62,29 +62,19 @@
 ; --------------------------------------------------------------------
 .global init_serial
 FUNC init_serial
-    ; --- 1. Route USART0 to its ALTERNATE pins (PD4/PD5) via PORTMUX ---
-    ;     PORTMUX.USARTROUTEA, USART0 field = ALT3 (TxD=PD4, RxD=PD5).
-    ;     The *_gc group codes live in a C enum in modern avr-libc, so the
-    ;     assembler can't see them -- build the value from the *_gp #define
-    ;     instead.  (ALT3 value = 3; ALT1 = PA4/PA5, the wrong pins.)
-    ; ldi     temp_16, (3 << PORTMUX_USART0_gp)    ; ALT3 -> PD4 TX / PD5 RX (Nano CDC)
-    ; sts     PORTMUX_USARTROUTEA, temp_16
-
-    ; --- 2. PA6 (TX) as output; PA7 (RX) stays input (default) ---
+    ; --- 1. PA6 (TX) as output; PA7 (RX) stays input (default) ---
     ldi     temp_16, (1 << TX_PIN | 1 << PA1)       
     sts     PORTA_DIRSET, temp_16
-    sbi     VPORTA_OUT, (0 << TX_PIN)
 
-    ; --- 3. Baud rate: 16-bit write, low then high ---
+    ; --- 2. Baud rate: 16-bit write, low then high ---
     ldi     temp_16, lo8(BAUD_VAL)
     sts     USART0_BAUDL, temp_16
     ldi     temp_16, hi8(BAUD_VAL)
     sts     USART0_BAUDH, temp_16
 
-    ; --- 4. Enable transmitter and receiver ---
+    ; --- 3. Enable transmitter and receiver ---
     ;     USART0.CTRLB: TXEN and RXEN bits.
-    ; ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
-    ldi     temp_16,  USART_TXEN_bm | USART_RXEN_bm
+    ldi     temp_16, (1 << USART_TXEN_bp) | (1 << USART_RXEN_bp)
     sts     USART0_CTRLB, temp_16
 
     ; CTRLC defaults to async 8N1 (0x3) at reset, so no write needed
@@ -107,7 +97,6 @@ sending:
 
     lds     temp_16, USART0_STATUS
     sbrc    temp_16, USART_TXCIF_bp     ; skip next, TXCIF flag clear (tx complete)
-    sbi     VPORTA_IN, LED      ; toggle LED
 
     ret
 ; --------------------------------------------------------------------
@@ -152,6 +141,7 @@ FUNC char_read
     rjmp    1b
     ; --- read the received byte (clears RXCIF) ---
     lds     char_24, USART0_RXDATAL
+    sbi     VPORTA_IN, LED      ; toggle LED
     ret
 ENDFUNC char_read
 
