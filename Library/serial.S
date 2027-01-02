@@ -32,8 +32,6 @@
 ; --------------------------------------------------------------------
 #define BAUD_VAL  3333 // 8 MHz, 9600 baud  
 ;#define BAUD_VAL    278   // 8 MHz, 115200 baud 
-#define TX_PIN      PA6
-#define RX_PIN      PA7
 
 .macro print text_msg
     ldi     Z_30_lo, lo8(\text_msg)

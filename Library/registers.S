@@ -8,9 +8,11 @@
 #define PA1         1                           // PA1 == pin 4/LED
 #define PA2         2                           // PA2 == pin 5/spare
 #define PA3         3                           // PA3 == pin 7/spare
-#define PA6         6                           // PA6 == pin 2/spare
-#define PA7         7                           // PA7 == pin 3/spare
+#define PA6         6                           // PA6 == pin 2/TX_PIN
+#define PA7         7                           // PA7 == pin 3/RX_PIN
 #define LED         PA1                         // PA1 == LED 
+#define TX_PIN      PA6
+#define RX_PIN      PA7
 
 #define STATUS      _SFR_IO_ADDR(SREG)
 

@@ -59,11 +59,7 @@ reset_handler:
 ; --------------------------------------------------------------------
 main_setup:
     rcall   set_8M              ; serial comms requires 8M clock
-;    rcall   init_serial
-    sbi   VPORTA_DIR, TX_PIN
-    sbi   VPORTA_OUT, TX_PIN    ; pin 2 should stay at 3.3 V
-pin_test:
-    rjmp  pin_test
+    rcall   init_serial
 
     ; prompt to show terminal is live
 ;    ldi     Z_30_lo, lo8(prompt)
